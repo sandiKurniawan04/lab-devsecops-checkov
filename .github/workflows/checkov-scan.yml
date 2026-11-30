@@ -25,36 +25,36 @@ jobs:
       - name: "Checkout repository"
         uses: actions/checkout@v4
 
-      - name: "Run Checkov Terraform"
+      - name: "Run Checkov - Terraform"
         id: checkov-terraform
         uses: bridgecrewio/checkov-action@master
         with:
           directory: terraform/
           framework: terraform
-          output_format: cli, sarif
-          output_file_path: console, checkov-terraform.sarif
+          output_format: cli,sarif
+          output_file_path: console,checkov-terraform.sarif
           soft_fail: false
           continue-on-error: true
 
-      - name: "Run Checkov Kubernetes"
+      - name: "Run Checkov - Kubernetes"
         id: checkov-k8s
         uses: bridgecrewio/checkov-action@master
         with:
           directory: kubernetes/
           framework: kubernetes
-          output_format: cli, sarif
-          output_file_path: console, checkov-k8s.sarif
+          output_format: cli,sarif
+          output_file_path: console,checkov-k8s.sarif
           soft_fail: true
           continue-on-error: true
 
-      - name: "Run Checkov Dockerfile"
+      - name: "Run Checkov - Dockerfile"
         id: checkov-dockerfile
         uses: bridgecrewio/checkov-action@master
         with:
           directory: dockerfile/
           framework: dockerfile
-          output_format: cli, sarif
-          output_file_path: console, checkov-dockerfile.sarif
+          output_format: cli,sarif
+          output_file_path: console,checkov-dockerfile.sarif
           soft_fail: true
           continue-on-error: true
 

@@ -26,6 +26,7 @@ resource "aws_s3_bucket_public_access_block" "data" {
 
 resource "aws_s3_bucket_server_side_encryption_configuration" "data" {
   bucket = aws_s3_bucket.data.id
+
   rule {
     apply_server_side_encryption_by_default {
       sse_algorithm = "aws:kms"
@@ -35,6 +36,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "data" {
 
 resource "aws_s3_bucket_versioning" "data" {
   bucket = aws_s3_bucket.data.id
+
   versioning_configuration {
     status = "Enabled"
   }
@@ -74,6 +76,7 @@ resource "aws_security_group" "web" {
 resource "aws_iam_policy" "s3_read_only" {
   name        = "s3-read-only-policy"
   description = "Read-only access ke S3 bucket tertentu"
+
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -129,13 +132,4 @@ resource "aws_instance" "web" {
   metadata_options {
     http_tokens = "required"
   }
-}
-
-resource "aws_s3_bucket" "public_bucket" {
-  bucket = "my-public-test-bucket"
-}
-
-resource "aws_s3_bucket_acl" "public" {
-  bucket = aws_s3_bucket.public_bucket.id
-  acl    = "public-read"
 }
